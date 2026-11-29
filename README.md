@@ -8,8 +8,8 @@
 I'm Mengcheng, a computer science senior at New York University. I also go by Kevin.
 
 - 🔭 I'm currently finishing my last semester and graduating in December 2026.
-- 🛠 I like building things and then checking that they really work.
+- 💻 I work mostly in Python and C++.
 - ⛳ In my free time, I play golf and the piano.
 - 🗣 I speak Mandarin and English.
-- 📌 Selected work: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**.
-- 💬 If you have any questions, just ask me.
+- 👀 Take a look at my projects: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**.
+- 📫 Email me at [kevinhan923@gmail.com](mailto:kevinhan923@gmail.com).
