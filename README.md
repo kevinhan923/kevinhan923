@@ -40,6 +40,15 @@ I'm Mengcheng, a computer science senior at New York University. I also go by Ke
   <img alt="Three.js" src="https://img.shields.io/badge/-Three.js-black?style=flat-square&logo=threedotjs">
   <img alt="LaTeX" src="https://img.shields.io/badge/-LaTeX-008080?style=flat-square&logo=latex&logoColor=white">
   <img alt="Jupyter" src="https://img.shields.io/badge/-Jupyter-black?style=flat-square&logo=jupyter">
+  <img alt="Docker" src="https://img.shields.io/badge/-Docker-black?style=flat-square&logo=docker">
+  <img alt="Kubernetes" src="https://img.shields.io/badge/-Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white">
+  <img alt="AWS" src="https://custom-icon-badges.demolab.com/badge/-AWS-232F3E?style=flat-square&logo=aws&logoColor=white">
+  <img alt="Google Cloud" src="https://img.shields.io/badge/-Google_Cloud-black?style=flat-square&logo=googlecloud">
+  <img alt="Azure" src="https://custom-icon-badges.demolab.com/badge/-Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white">
+  <img alt="Vercel" src="https://img.shields.io/badge/-Vercel-black?style=flat-square&logo=vercel">
+  <img alt="pytest" src="https://img.shields.io/badge/-pytest-black?style=flat-square&logo=pytest">
+  <img alt="Jest" src="https://img.shields.io/badge/-Jest-C21325?style=flat-square&logo=jest&logoColor=white">
+  <img alt="Figma" src="https://img.shields.io/badge/-Figma-black?style=flat-square&logo=figma">
 </p>
 
 <p>
