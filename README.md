@@ -3,10 +3,13 @@
   <img alt="Mengcheng Han, AKA Kevin Han. Computer science, New York University, class of 2026. A dotted map marks Nanjing, Shanghai, Southern California and New York." width="100%" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/hero-light.png">
 </picture>
 
-I'm a computer science senior at New York University, graduating in December 2026. I also go by Kevin.
+### Hi there 👋
 
-The four dots are the places where I have studied and worked: Nanjing, Shanghai, Southern California and New York.
+I'm Mengcheng, a computer science senior at New York University. I also go by Kevin.
 
-I like building things and then checking that they really work, in software and in research. Away from the screen I play golf and the piano, and I speak Mandarin and English.
-
-Selected work &nbsp;—&nbsp; **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** &nbsp;·&nbsp; **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**
+- 🔭 I'm currently finishing my last semester and graduating in December 2026.
+- 🛠 I like building things and then checking that they really work.
+- ⛳ In my free time, I play golf and the piano.
+- 🗣 I speak Mandarin and English.
+- 📌 Selected work: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**.
+- 💬 If you have any questions, just ask me.
