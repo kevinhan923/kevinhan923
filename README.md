@@ -5,7 +5,7 @@
 
 ### Hi there 👋
 
-I'm Mengcheng, a computer science senior at New York University. I also go by Kevin.
+I'm Mengcheng, a computer science senior at New York University.
 
 - 🔭 I'm currently finishing my last semester and graduating in December 2026.
 - 🌏 I spent the fall of 2025 studying at NYU Shanghai.
