@@ -8,6 +8,7 @@
 I'm Mengcheng, a computer science senior at New York University. I also go by Kevin.
 
 - 🔭 I'm currently finishing my last semester and graduating in December 2026.
+- 🌏 I spent the fall of 2025 studying at NYU Shanghai.
 - ⛳ In my free time, I play golf and the piano.
 - 🗣 I speak Mandarin and English.
 - 👀 Take a look at my projects: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**.
