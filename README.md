@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/hero-dark.png?v=2">
-  <img alt="Mengcheng Han, AKA Kevin Han. Computer science, New York University, class of 2026. A dotted map marks Nanjing, Shanghai, Southern California and New York." width="100%" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/hero-light.png?v=2">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/hero-dark.png?v=3">
+  <img alt="Mengcheng Han, AKA Kevin Han. Computer science, New York University, class of 2026. A dotted map marks Nanjing, Shanghai, Southern California and New York." width="100%" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/hero-light.png?v=3">
 </picture>
 
 ### Hi there 👋
@@ -11,4 +11,3 @@ I'm Mengcheng, a computer science senior at New York University. I also go by Ke
 - ⛳ In my free time, I play golf and the piano.
 - 🗣 I speak Mandarin and English.
 - 👀 Take a look at my projects: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**.
-- 📫 Email me at [kevinhan923@gmail.com](mailto:kevinhan923@gmail.com).
