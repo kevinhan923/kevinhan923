@@ -3,7 +3,7 @@
   <img alt="Mengcheng Han, AKA Kevin Han. Computer science, New York University, class of 2026. A dotted map marks Nanjing, Shanghai, Southern California and New York." width="100%" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/hero-light.png?v=3">
 </picture>
 
-### (・ω・)ノ
+### (｡･ω･)ﾉﾞ
 
 I'm Mengcheng, a computer science senior at New York University
 
@@ -15,7 +15,7 @@ I'm Mengcheng, a computer science senior at New York University
 - (＾ω＾)人 &nbsp; I'm looking to collaborate on open-source projects
 - (・ω・)つ &nbsp; Take a look at my projects: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**
 
-### (・ω・)☆ &nbsp; Technologies
+### ( •ω• )✧ &nbsp; Technologies
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/-Python-black?style=flat-square&logo=python">
