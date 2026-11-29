@@ -1,0 +1,23 @@
+<svg width="300" height="160" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">Languages across my repositories: Python 69.6%, TypeScript 10.9%, HTML 6.5%, JavaScript 6.3%, CSS 4.3%, Shell 1.9%, Rust 0.6%</title>
+  <style>.name { font: 400 11px "Segoe UI", Ubuntu, Sans-Serif; fill: #9198a1; }</style>
+  <g transform="translate(25, 25)">
+    <mask id="bar"><rect x="0" y="0" width="250" height="8" fill="white" rx="5"/></mask>
+    <rect mask="url(#bar)" x="0.00" y="0" width="173.88" height="8" fill="#3572A5"/>
+    <rect mask="url(#bar)" x="173.88" y="0" width="27.23" height="8" fill="#3178c6"/>
+    <rect mask="url(#bar)" x="201.11" y="0" width="16.15" height="8" fill="#e34c26"/>
+    <rect mask="url(#bar)" x="217.26" y="0" width="15.63" height="8" fill="#f1e05a"/>
+    <rect mask="url(#bar)" x="232.89" y="0" width="10.82" height="8" fill="#663399"/>
+    <rect mask="url(#bar)" x="243.71" y="0" width="4.68" height="8" fill="#89e051"/>
+    <rect mask="url(#bar)" x="248.39" y="0" width="1.61" height="8" fill="#dea584"/>
+    <g transform="translate(0, 25)">
+      <g transform="translate(0, 0)"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="15" y="10" class="name">Python 69.55%</text></g>
+      <g transform="translate(0, 25)"><circle cx="5" cy="6" r="5" fill="#3178c6"/><text x="15" y="10" class="name">TypeScript 10.89%</text></g>
+      <g transform="translate(0, 50)"><circle cx="5" cy="6" r="5" fill="#e34c26"/><text x="15" y="10" class="name">HTML 6.46%</text></g>
+      <g transform="translate(0, 75)"><circle cx="5" cy="6" r="5" fill="#f1e05a"/><text x="15" y="10" class="name">JavaScript 6.25%</text></g>
+      <g transform="translate(150, 0)"><circle cx="5" cy="6" r="5" fill="#663399"/><text x="15" y="10" class="name">CSS 4.33%</text></g>
+      <g transform="translate(150, 25)"><circle cx="5" cy="6" r="5" fill="#89e051"/><text x="15" y="10" class="name">Shell 1.87%</text></g>
+      <g transform="translate(150, 50)"><circle cx="5" cy="6" r="5" fill="#dea584"/><text x="15" y="10" class="name">Rust 0.65%</text></g>
+    </g>
+  </g>
+</svg>

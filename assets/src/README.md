@@ -13,3 +13,15 @@ To change the header, edit both HTML files, then render each one to `assets/hero
 Run the same command with `hero-dark` for the dark-mode image.
 
 The land outline comes from Natural Earth (public domain), through the `world-atlas` package.
+
+# Source of the languages card
+
+`langs_card.py` draws `assets/langs-light.svg` and `assets/langs-dark.svg`, the card next to the activity numbers. It copies the compact layout of the github-readme-stats top-languages card, but it adds up GitHub's language sizes over every repository I own, private ones included. The public card service can only see public repositories.
+
+To refresh the card, run this with the GitHub CLI signed in, then add 1 to the `?v=N` on the two card URLs in the profile README:
+
+```bash
+python3 assets/src/langs_card.py --exclude-repo NAME --hide TeX --hide "BibTeX Style"
+```
+
+`--exclude-repo` leaves out a repository whose files are mostly not my own code, such as a mirror of other websites. `--hide` leaves out a language; TeX and BibTeX style files are hidden because they come from papers, not programs.

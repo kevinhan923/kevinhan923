@@ -58,7 +58,7 @@ I'm Mengcheng, a computer science senior at New York University.
     <img align="top" alt="My GitHub activity in the last year: commits, pull requests, issues, and repositories contributed to" src="https://github-readme-stats.vercel.app/api?username=kevinhan923&show_icons=true&hide_border=true&bg_color=00000000&title_color=0f172a&text_color=6b7280&icon_color=ff5a36&hide_rank=true&hide=stars&hide_title=true">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=kevinhan923&layout=donut&hide_title=true&hide_border=true&bg_color=00000000&title_color=f0f6fc&text_color=9198a1">
-    <img align="top" alt="The languages I use most in my public repositories" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kevinhan923&layout=donut&hide_title=true&hide_border=true&bg_color=00000000&title_color=0f172a&text_color=6b7280">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-dark.svg?v=1">
+    <img align="top" alt="Languages across my repositories, by amount of code: Python, TypeScript, HTML, JavaScript, CSS, Shell, Rust" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-light.svg?v=1">
   </picture>
 </p>
