@@ -13,10 +13,14 @@ I'm Mengcheng, a computer science senior at New York University. I also go by Ke
 - 👀 Take a look at my projects: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**.
 
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Ccpp%2Cjava%2Crust%2Cdart%2Cmysql%2Cgit%2Clatex&theme=dark&perline=8">
-    <img alt="Python, C++, Java, Rust, Dart, MySQL, Git, LaTeX" height="44" src="https://skillicons.dev/icons?i=python%2Ccpp%2Cjava%2Crust%2Cdart%2Cmysql%2Cgit%2Clatex&theme=light&perline=8">
-  </picture>
+  <img alt="Python" src="https://img.shields.io/badge/-Python-black?style=flat-square&logo=python">
+  <img alt="C++" src="https://img.shields.io/badge/-C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
+  <img alt="Java" src="https://img.shields.io/badge/-Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
+  <img alt="Rust" src="https://img.shields.io/badge/-Rust-black?style=flat-square&logo=rust">
+  <img alt="Dart" src="https://img.shields.io/badge/-Dart-0175C2?style=flat-square&logo=dart&logoColor=white">
+  <img alt="MySQL" src="https://img.shields.io/badge/-MySQL-black?style=flat-square&logo=mysql">
+  <img alt="Git" src="https://img.shields.io/badge/-Git-black?style=flat-square&logo=git">
+  <img alt="LaTeX" src="https://img.shields.io/badge/-LaTeX-008080?style=flat-square&logo=latex&logoColor=white">
 </p>
 
 <p>
