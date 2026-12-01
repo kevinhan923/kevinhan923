@@ -25,3 +25,13 @@ python3 assets/src/langs_card.py --exclude-repo NAME --hide TeX --hide "BibTeX S
 ```
 
 `--exclude-repo` leaves out a repository whose files are mostly not my own code, such as a mirror of other websites. `--hide` leaves out a language; TeX and BibTeX style files are hidden because they come from papers, not programs.
+
+# Source of the stats card
+
+`stats_card.py` draws `assets/stats-light.svg` and `assets/stats-dark.svg`, the activity numbers on the left. The profile used to load this card from the public github-readme-stats server, which its owner pauses from time to time (it answers `503 DEPLOYMENT_PAUSED`, and the profile then shows a broken image). The script copies that card's layout, icons and way of counting, so the page looks the same but no longer depends on the server. The numbers only change when the script is run again.
+
+To refresh the card, run this with the GitHub CLI signed in, then add 1 to the `?v=N` on the two card URLs in the profile README:
+
+```bash
+python3 assets/src/stats_card.py
+```
