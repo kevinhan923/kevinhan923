@@ -4,9 +4,11 @@
 The card copies github-readme-stats' stats card as the profile used it
 (show_icons, hide_title, hide_rank, hide=stars, no border, transparent
 background), so the page no longer depends on that project's public server,
-which its owner pauses from time to time. The numbers:
+which its owner pauses from time to time. The numbers (the labels no longer
+say "last year", at the owner's request, but Total Commits and Active Repos
+still cover the last year, the window GitHub's contribution data uses):
 
-- Total Commits (last year): commit contributions in the last year, plus my
+- Total Commits: commit contributions in the last year, plus my
   commits in private repositories over the same window. GitHub reports private
   work only as one "restricted" total that mixes commits with pull requests,
   issues and new repositories, so the private commits are counted separately:
@@ -14,7 +16,7 @@ which its owner pauses from time to time. The numbers:
   account. (The original card left private commits out.)
 - Total PRs and Total Issues: all time, private repositories included (the
   signed-in CLI sees them).
-- Active Repos (last year): repositories that received a commit, issue,
+- Active Repos: repositories that received a commit, issue,
   pull request or repository contribution from me in the same window, my own
   repositories (private ones too) included. (The original card's
   "Contributed to" row counted only repositories owned by others.) The list is built from the window's
@@ -216,10 +218,10 @@ def fetch_stats() -> tuple[str, list[Stat], str]:
     repos = {**contributed_repositories(user["login"], window["startedAt"], window["endedAt"]), **private_repos}
     issues = user["openIssues"]["totalCount"] + user["closedIssues"]["totalCount"]
     stats = [
-        Stat("commits", "Total Commits (last year)", commits),
+        Stat("commits", "Total Commits", commits),
         Stat("prs", "Total PRs", user["pullRequests"]["totalCount"]),
         Stat("issues", "Total Issues", issues),
-        Stat("contribs", "Active Repos (last year)", len(repos)),
+        Stat("contribs", "Active Repos", len(repos)),
     ]
     return user["name"] or user["login"], stats, describe(repos, user["login"])
 
