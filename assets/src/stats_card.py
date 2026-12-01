@@ -15,9 +15,15 @@ which its owner pauses from time to time. The numbers:
 - Total PRs and Total Issues: all time, private repositories included (the
   signed-in CLI sees them).
 - Contributed to (last year): repositories that received a commit, issue,
-  pull request or repository contribution from me, my own repositories
-  (private ones too) included. (The original card counted only repositories
-  owned by others.)
+  pull request or repository contribution from me in the same window, my own
+  repositories (private ones too) included. (The original card counted only
+  repositories owned by others.) The list is built from the window's
+  per-repository contribution lists plus the private repositories that got a
+  commit, not from repositoriesContributedTo: that connection only lists
+  repositories the token can reach, so a read-only fine-grained token (the
+  one the daily workflow uses) saw fewer of them than the CLI's own token.
+  The script prints how many repositories of each kind it counted, without
+  their names, so a token that sees less shows up in the workflow log.
 
 Usage (needs the GitHub CLI, signed in):
 
@@ -37,20 +43,32 @@ from typing import NamedTuple
 
 QUERY = """query { viewer {
   id name login
-  contributionsCollection { startedAt endedAt totalCommitContributions }
-  repositoriesContributedTo(first: 1, includeUserRepositories: true, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+  contributionsCollection {
+    startedAt endedAt totalCommitContributions
+    commitContributionsByRepository(maxRepositories: 100) { repository { ...Repo } }
+    issueContributionsByRepository(maxRepositories: 100) { repository { ...Repo } }
+    pullRequestContributionsByRepository(maxRepositories: 100) { repository { ...Repo } }
+    repositoryContributions(first: 100) { nodes { repository { ...Repo } } }
+  }
   pullRequests(first: 1) { totalCount }
   openIssues: issues(states: OPEN) { totalCount }
   closedIssues: issues(states: CLOSED) { totalCount }
-} }"""
+} }
+fragment Repo on Repository { id isPrivate owner { login } }"""
 
 PRIVATE_COMMITS_QUERY = """query($id: ID!, $since: GitTimestamp!, $until: GitTimestamp!) { viewer {
   repositories(first: 100, privacy: PRIVATE, ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]) {
     pageInfo { hasNextPage }
-    nodes { defaultBranchRef { target { ... on Commit {
+    nodes { id isPrivate owner { login } defaultBranchRef { target { ... on Commit {
       history(since: $since, until: $until, author: {id: $id}) { totalCount } } } } }
   }
 } }"""
+
+BY_REPOSITORY_LISTS = (
+    "commitContributionsByRepository",
+    "issueContributionsByRepository",
+    "pullRequestContributionsByRepository",
+)
 
 # Layout constants of the original card (src/cards/stats.js, src/common/Card.js).
 LINE_HEIGHT = 25
@@ -128,34 +146,63 @@ def graphql(query: str, **variables: str) -> dict:
     return json.loads(result.stdout)["data"]
 
 
-def count_private_commits(user_id: str, since: str, until: str) -> int:
-    """Count my commits on the default branches of private repositories in the window."""
+def private_commits(user_id: str, since: str, until: str) -> tuple[int, dict[str, dict]]:
+    """Count my commits on private repositories' default branches in the window.
+
+    Returns the total and the repositories (by node ID) that got at least one.
+    """
     repos = graphql(PRIVATE_COMMITS_QUERY, id=user_id, since=since, until=until)["viewer"]["repositories"]
     if repos["pageInfo"]["hasNextPage"]:
         raise SystemExit("More than 100 private repositories; add paging before trusting the count.")
     total = 0
+    with_commits: dict[str, dict] = {}
     for repo in repos["nodes"]:
         branch = repo["defaultBranchRef"]
-        if branch and "history" in branch["target"]:
-            total += branch["target"]["history"]["totalCount"]
-    return total
+        count = branch["target"]["history"]["totalCount"] if branch and "history" in branch["target"] else 0
+        total += count
+        if count:
+            with_commits[repo["id"]] = repo
+    return total, with_commits
 
 
-def fetch_stats() -> tuple[str, list[Stat]]:
-    """Return the display name and the four numbers shown on the card."""
+def contributed_repositories(window: dict) -> dict[str, dict]:
+    """Repositories (by node ID) in the window's per-repository contribution lists."""
+    repos: dict[str, dict] = {}
+    for key in BY_REPOSITORY_LISTS:
+        for entry in window[key]:
+            repos[entry["repository"]["id"]] = entry["repository"]
+    for node in window["repositoryContributions"]["nodes"]:
+        if node["repository"]:  # null when the repository was deleted
+            repos[node["repository"]["id"]] = node["repository"]
+    return repos
+
+
+def describe(repos: dict[str, dict], login: str) -> str:
+    """How many repositories of each kind, without their names."""
+    kinds: dict[str, int] = {}
+    for repo in repos.values():
+        kind = ("mine" if repo["owner"]["login"] == login else "others'") + (
+            " private" if repo["isPrivate"] else " public"
+        )
+        kinds[kind] = kinds.get(kind, 0) + 1
+    return ", ".join(f"{count} {kind}" for kind, count in sorted(kinds.items()))
+
+
+def fetch_stats() -> tuple[str, list[Stat], str]:
+    """Return the display name, the four numbers on the card and a breakdown of the repositories."""
     user = graphql(QUERY)["viewer"]
     window = user["contributionsCollection"]
-    commits = window["totalCommitContributions"] + count_private_commits(
-        user["id"], window["startedAt"], window["endedAt"]
-    )
+    private_total, private_repos = private_commits(user["id"], window["startedAt"], window["endedAt"])
+    commits = window["totalCommitContributions"] + private_total
+    repos = {**contributed_repositories(window), **private_repos}
     issues = user["openIssues"]["totalCount"] + user["closedIssues"]["totalCount"]
     stats = [
         Stat("commits", "Total Commits (last year)", commits),
         Stat("prs", "Total PRs", user["pullRequests"]["totalCount"]),
         Stat("issues", "Total Issues", issues),
-        Stat("contribs", "Contributed to (last year)", user["repositoriesContributedTo"]["totalCount"], "repos"),
+        Stat("contribs", "Contributed to (last year)", len(repos), "repos"),
     ]
-    return user["name"] or user["login"], stats
+    return user["name"] or user["login"], stats, describe(repos, user["login"])
 
 
 def card_width(name: str) -> float:
@@ -192,13 +239,14 @@ def render(name: str, stats: list[Stat], text_color: str, icon_color: str) -> st
 
 
 def main() -> None:
-    name, stats = fetch_stats()
+    name, stats, breakdown = fetch_stats()
     assets_dir = Path(__file__).resolve().parent.parent
     for theme, colors in THEMES.items():
         svg = render(name, stats, colors["text"], colors["icon"])
         (assets_dir / f"stats-{theme}.svg").write_text(svg, encoding="utf-8")
     for stat in stats:
         sys.stdout.write(f"{stat.label:28s} {stat.value}\n")
+    sys.stdout.write(f"  repositories counted: {breakdown}\n")
 
 
 if __name__ == "__main__":
