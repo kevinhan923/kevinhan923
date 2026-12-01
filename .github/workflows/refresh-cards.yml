@@ -30,6 +30,9 @@ jobs:
       - name: Draw the cards
         env:
           GH_TOKEN: ${{ secrets.CARDS_TOKEN }}
+          # Public contribution lists: the fine-grained token cannot see
+          # repositories of organizations that block such tokens.
+          STATS_PUBLIC_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::error::The CARDS_TOKEN secret is not set; see assets/src/README.md."

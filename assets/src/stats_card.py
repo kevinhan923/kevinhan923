@@ -19,11 +19,12 @@ which its owner pauses from time to time. The numbers:
   repositories (private ones too) included. (The original card counted only
   repositories owned by others.) The list is built from the window's
   per-repository contribution lists plus the private repositories that got a
-  commit, not from repositoriesContributedTo: that connection only lists
-  repositories the token can reach, so a read-only fine-grained token (the
-  one the daily workflow uses) saw fewer of them than the CLI's own token.
-  The script prints how many repositories of each kind it counted, without
-  their names, so a token that sees less shows up in the workflow log.
+  commit. A read-only fine-grained token (the one the daily workflow uses)
+  cannot see repositories of organizations that block such tokens, even
+  public ones, so the public lists are fetched with STATS_PUBLIC_TOKEN when it
+  is set (the workflow passes its built-in token). The script prints how many
+  repositories of each kind it counted, without their names, so a token that
+  sees less shows up in the workflow log.
 
 Usage (needs the GitHub CLI, signed in):
 
@@ -35,6 +36,7 @@ GitHub Octicons, as on the original card.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from html import escape
@@ -43,17 +45,22 @@ from typing import NamedTuple
 
 QUERY = """query { viewer {
   id name login
-  contributionsCollection {
-    startedAt endedAt totalCommitContributions
+  contributionsCollection { startedAt endedAt totalCommitContributions }
+  pullRequests(first: 1) { totalCount }
+  openIssues: issues(states: OPEN) { totalCount }
+  closedIssues: issues(states: CLOSED) { totalCount }
+} }"""
+
+# Asked as `user(login:)`, not `viewer`, so it also works with a token that is
+# not mine (the workflow's built-in token), which sees every public repository.
+CONTRIBUTION_LISTS_QUERY = """query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) { contributionsCollection(from: $from, to: $to) {
     commitContributionsByRepository(maxRepositories: 100) { repository { ...Repo } }
     issueContributionsByRepository(maxRepositories: 100) { repository { ...Repo } }
     pullRequestContributionsByRepository(maxRepositories: 100) { repository { ...Repo } }
     repositoryContributions(first: 100) { nodes { repository { ...Repo } } }
-  }
-  pullRequests(first: 1) { totalCount }
-  openIssues: issues(states: OPEN) { totalCount }
-  closedIssues: issues(states: CLOSED) { totalCount }
-} }
+  } }
+}
 fragment Repo on Repository { id isPrivate owner { login } }"""
 
 PRIVATE_COMMITS_QUERY = """query($id: ID!, $since: GitTimestamp!, $until: GitTimestamp!) { viewer {
@@ -137,12 +144,16 @@ def short_number(value: int) -> str:
     return f"{round(value / 1000, 1):g}k"
 
 
-def graphql(query: str, **variables: str) -> dict:
-    """Run a GraphQL query through the GitHub CLI and return its data."""
+def graphql(query: str, token: str | None = None, **variables: str) -> dict:
+    """Run a GraphQL query through the GitHub CLI and return its data.
+
+    `token` replaces the CLI's own credentials for this one query.
+    """
     args = ["gh", "api", "graphql", "-f", f"query={query}"]
     for name, value in variables.items():
         args += ["-f", f"{name}={value}"]
-    result = subprocess.run(args, check=True, capture_output=True, text=True)
+    env = {**os.environ, "GH_TOKEN": token} if token else None
+    result = subprocess.run(args, check=True, capture_output=True, text=True, env=env)
     return json.loads(result.stdout)["data"]
 
 
@@ -165,8 +176,16 @@ def private_commits(user_id: str, since: str, until: str) -> tuple[int, dict[str
     return total, with_commits
 
 
-def contributed_repositories(window: dict) -> dict[str, dict]:
-    """Repositories (by node ID) in the window's per-repository contribution lists."""
+def contributed_repositories(login: str, since: str, until: str) -> dict[str, dict]:
+    """Repositories (by node ID) in the window's per-repository contribution lists.
+
+    Uses STATS_PUBLIC_TOKEN when it is set: a fine-grained token cannot see
+    repositories of organizations that block such tokens, even public ones,
+    and the workflow's built-in token can.
+    """
+    window = graphql(
+        CONTRIBUTION_LISTS_QUERY, os.environ.get("STATS_PUBLIC_TOKEN"), login=login, **{"from": since, "to": until}
+    )["user"]["contributionsCollection"]
     repos: dict[str, dict] = {}
     for key in BY_REPOSITORY_LISTS:
         for entry in window[key]:
@@ -194,7 +213,7 @@ def fetch_stats() -> tuple[str, list[Stat], str]:
     window = user["contributionsCollection"]
     private_total, private_repos = private_commits(user["id"], window["startedAt"], window["endedAt"])
     commits = window["totalCommitContributions"] + private_total
-    repos = {**contributed_repositories(window), **private_repos}
+    repos = {**contributed_repositories(user["login"], window["startedAt"], window["endedAt"]), **private_repos}
     issues = user["openIssues"]["totalCount"] + user["closedIssues"]["totalCount"]
     stats = [
         Stat("commits", "Total Commits (last year)", commits),
