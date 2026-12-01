@@ -46,4 +46,6 @@ The job needs one repository secret, `CARDS_TOKEN`, because the built-in Actions
 - Repository permissions, all read-only: Metadata, Contents, Issues, Pull requests. No account permissions.
 - The longest expiration offered. When it expires the job fails, GitHub emails me, and the cards keep their last numbers until a new token is saved.
 
+A fine-grained token cannot see the repositories of an organization that blocks such tokens, even public ones, so with it alone "Contributed to" came out at 12 instead of 15. The workflow therefore also passes its built-in token as `STATS_PUBLIC_TOKEN`, and `stats_card.py` uses that one for the public contribution lists. Each run prints how many repositories of each kind it counted (no names), so the log shows if a token starts seeing less.
+
 Create it at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens, then store it with `gh secret set CARDS_TOKEN --repo kevinhan923/kevinhan923` (it asks for the value; paste it there) or under the repository's Settings → Secrets and variables → Actions.
