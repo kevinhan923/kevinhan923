@@ -55,11 +55,11 @@ I'm Mengcheng, a computer science senior at New York University
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-dark.svg?v=4">
-    <img align="top" alt="My GitHub activity: commits in the last year, pull requests, issues, and repositories contributed to in the last year" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-light.svg?v=4">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-dark.svg?v=5">
+    <img align="top" alt="My GitHub activity: commits in the last year, pull requests, issues, and repositories contributed to in the last year" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-light.svg?v=5">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-dark.svg?v=1">
-    <img align="top" alt="Languages across my repositories, by amount of code: Python, TypeScript, HTML, JavaScript, CSS, Shell, Rust" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-light.svg?v=1">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-dark.svg?v=2">
+    <img align="top" alt="Languages across my repositories, by amount of code: Python, TypeScript, JavaScript, HTML, CSS, Shell, Rust" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-light.svg?v=2">
   </picture>
 </p>
