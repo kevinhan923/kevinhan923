@@ -55,8 +55,8 @@ I'm Mengcheng, a computer science senior at New York University
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-dark.svg?v=8">
-    <img align="top" alt="My GitHub activity: commits in the last year, pull requests, issues, and repositories I was active in during the last year" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-light.svg?v=8">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-dark.svg?v=9">
+    <img align="top" alt="My GitHub activity: commits in the last year, pull requests, issues, and repositories I was active in during the last year" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-light.svg?v=9">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-dark.svg?v=2">

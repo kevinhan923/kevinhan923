@@ -3,10 +3,10 @@
 
 The profile first loaded this card from github-readme-stats' public server,
 which its owner pauses from time to time, so the card is drawn here instead.
-Since 2026-12-01 it is a dot-matrix card in the header image's style: each
-number is spelled in dots (lit dots in the header's ink colour, unlit ones
-faint, like the dotted map), with a small label under it, on a transparent
-background. The numbers (the labels no longer
+Since 2026-12-01 it is a "big numbers" card in the header image's style: a
+2 x 2 grid of large bold numbers (the commit count in the header's accent
+colour, the others in its ink colour), each with a small accent dot and label
+under it, on a transparent background. The numbers (the labels no longer
 say "last year", at the owner's request, but Total Commits and Active Repos
 still cover the last year, the window GitHub's contribution data uses):
 
@@ -80,39 +80,20 @@ BY_REPOSITORY_LISTS = (
     "pullRequestContributionsByRepository",
 )
 
-# Layout: a 2 x 2 grid of numbers drawn in dots, each with its label below.
+# Layout: a 2 x 2 grid of big numbers, each with a dot and a label below.
 CARD_WIDTH = 420
 CELL_WIDTH = 205
 CELL_HEIGHT = 85
-LEFT = 27
-DOT_PITCH = 6.4  # distance between dot centres
-LIT_RADIUS = 2.55
-UNLIT_RADIUS = 1.275
-NUMBER_TOP = 10  # first dot row, measured from the top of the cell
-LABEL_BASELINE = 72
+LEFT = 25
+NUMBER_BASELINE = 50  # measured from the top of the cell
+LABEL_BASELINE = 71
+NUMBER_FONT = "'Helvetica Neue', Helvetica, 'Segoe UI', Arial, sans-serif"
 LABEL_FONT = "'Avenir Next', 'Helvetica Neue', 'Segoe UI', Ubuntu, sans-serif"
 
-# Same colours as the header image (assets/src/hero-*.html): lit dots in the
-# name's colour, unlit dots and labels in quieter tones.
+# Same colours as the header image (assets/src/hero-*.html).
 THEMES = {
-    "light": {"lit": "#0f172a", "unlit": "#e3e8ef", "label": "#6b7280"},
-    "dark": {"lit": "#e8edf7", "unlit": "#1f293b", "label": "#8c9ab3"},
-}
-
-# 5 x 7 dot-matrix glyphs ("1" = lit); "." is narrower.
-GLYPHS = {
-    "0": "01110 10001 10011 10101 11001 10001 01110",
-    "1": "00100 01100 00100 00100 00100 00100 01110",
-    "2": "01110 10001 00001 00010 00100 01000 11111",
-    "3": "11111 00010 00100 00010 00001 10001 01110",
-    "4": "00010 00110 01010 10010 11111 00010 00010",
-    "5": "11111 10000 11110 00001 00001 10001 01110",
-    "6": "00110 01000 10000 11110 10001 10001 01110",
-    "7": "11111 00001 00010 00100 01000 01000 01000",
-    "8": "01110 10001 10001 01110 10001 10001 01110",
-    "9": "01110 10001 10001 01111 00001 00010 01100",
-    "k": "10000 10000 10010 10100 11000 10100 10010",
-    ".": "00 00 00 00 00 11 11",
+    "light": {"ink": "#0f172a", "label": "#6b7280", "accent": "#ff5a36"},
+    "dark": {"ink": "#e8edf7", "label": "#8c9ab3", "accent": "#ffcf5a"},
 }
 
 
@@ -209,24 +190,6 @@ def fetch_stats() -> tuple[str, list[Stat], str]:
     return user["name"] or user["login"], stats, describe(repos, user["login"])
 
 
-def dot_number(text: str, left: float, top: float, lit: str, unlit: str) -> str:
-    """Draw `text` as dot-matrix glyphs whose top-left dot centre is (left, top)."""
-    dots: list[str] = []
-    column = 0
-    for char in text:
-        rows = GLYPHS[char].split()
-        for row_index, row in enumerate(rows):
-            for col_index, bit in enumerate(row):
-                x = left + (column + col_index) * DOT_PITCH
-                y = top + row_index * DOT_PITCH
-                if bit == "1":
-                    dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{LIT_RADIUS}" fill="{lit}"/>')
-                else:
-                    dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{UNLIT_RADIUS}" fill="{unlit}"/>')
-        column += len(rows[0]) + 1  # one empty column between glyphs
-    return "".join(dots)
-
-
 def render(name: str, stats: list[Stat], colors: dict[str, str]) -> str:
     """Return the card as an SVG document (transparent background)."""
     rows = (len(stats) + 1) // 2
@@ -236,9 +199,14 @@ def render(name: str, stats: list[Stat], colors: dict[str, str]) -> str:
     for index, stat in enumerate(stats):
         x = LEFT + (index % 2) * CELL_WIDTH
         y = (index // 2) * CELL_HEIGHT
-        cells.append(dot_number(short_number(stat.value), x + 2, y + NUMBER_TOP, colors["lit"], colors["unlit"]))
+        number_color = colors["accent"] if index == 0 else colors["ink"]
         cells.append(
-            f'<text x="{x - 2}" y="{y + LABEL_BASELINE}" font-family="{LABEL_FONT}" font-weight="600" '
+            f'<text x="{x}" y="{y + NUMBER_BASELINE}" font-family="{NUMBER_FONT}" font-weight="700" '
+            f'font-size="42" letter-spacing="-1.2" fill="{number_color}">{short_number(stat.value)}</text>'
+        )
+        cells.append(f'<circle cx="{x + 3}" cy="{y + LABEL_BASELINE - 4}" r="3" fill="{colors["accent"]}"/>')
+        cells.append(
+            f'<text x="{x + 12}" y="{y + LABEL_BASELINE}" font-family="{LABEL_FONT}" font-weight="600" '
             f'font-size="12" letter-spacing="0.6" fill="{colors["label"]}">{escape(stat.label)}</text>'
         )
     body = "\n  ".join(cells)
