@@ -12,9 +12,12 @@ which its owner pauses from time to time. The numbers:
   issues and new repositories, so the private commits are counted separately:
   commits on each private repository's default branch that GitHub links to my
   account. (The original card left private commits out.)
-- Total PRs and Total Issues: all time.
-- Contributed to (last year): repositories owned by others that received a
-  commit, issue, pull request or repository contribution.
+- Total PRs and Total Issues: all time, private repositories included (the
+  signed-in CLI sees them).
+- Contributed to (last year): repositories that received a commit, issue,
+  pull request or repository contribution from me, my own repositories
+  (private ones too) included. (The original card counted only repositories
+  owned by others.)
 
 Usage (needs the GitHub CLI, signed in):
 
@@ -35,7 +38,7 @@ from typing import NamedTuple
 QUERY = """query { viewer {
   id name login
   contributionsCollection { startedAt endedAt totalCommitContributions }
-  repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+  repositoriesContributedTo(first: 1, includeUserRepositories: true, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
   pullRequests(first: 1) { totalCount }
   openIssues: issues(states: OPEN) { totalCount }
   closedIssues: issues(states: CLOSED) { totalCount }
