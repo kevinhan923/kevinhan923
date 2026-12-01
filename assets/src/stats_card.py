@@ -4,11 +4,14 @@
 The card copies github-readme-stats' stats card as the profile used it
 (show_icons, hide_title, hide_rank, hide=stars, no border, transparent
 background), so the page no longer depends on that project's public server,
-which its owner pauses from time to time. The numbers are counted the same way:
+which its owner pauses from time to time. The numbers:
 
-- Total Commits (last year): commit contributions in the last year. GitHub
-  reports commits in private repositories as "restricted" contributions, and
-  those are not counted, just as on the original card.
+- Total Commits (last year): commit contributions in the last year, plus my
+  commits in private repositories over the same window. GitHub reports private
+  work only as one "restricted" total that mixes commits with pull requests,
+  issues and new repositories, so the private commits are counted separately:
+  commits on each private repository's default branch that GitHub links to my
+  account. (The original card left private commits out.)
 - Total PRs and Total Issues: all time.
 - Contributed to (last year): repositories owned by others that received a
   commit, issue, pull request or repository contribution.
@@ -30,12 +33,20 @@ from pathlib import Path
 from typing import NamedTuple
 
 QUERY = """query { viewer {
-  name login
-  contributionsCollection { totalCommitContributions }
+  id name login
+  contributionsCollection { startedAt endedAt totalCommitContributions }
   repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
   pullRequests(first: 1) { totalCount }
   openIssues: issues(states: OPEN) { totalCount }
   closedIssues: issues(states: CLOSED) { totalCount }
+} }"""
+
+PRIVATE_COMMITS_QUERY = """query($id: ID!, $since: GitTimestamp!, $until: GitTimestamp!) { viewer {
+  repositories(first: 100, privacy: PRIVATE, ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]) {
+    pageInfo { hasNextPage }
+    nodes { defaultBranchRef { target { ... on Commit {
+      history(since: $since, until: $until, author: {id: $id}) { totalCount } } } } }
+  }
 } }"""
 
 # Layout constants of the original card (src/cards/stats.js, src/common/Card.js).
@@ -100,16 +111,38 @@ def short_number(value: int) -> str:
     return f"{round(value / 1000, 1):g}k"
 
 
+def graphql(query: str, **variables: str) -> dict:
+    """Run a GraphQL query through the GitHub CLI and return its data."""
+    args = ["gh", "api", "graphql", "-f", f"query={query}"]
+    for name, value in variables.items():
+        args += ["-f", f"{name}={value}"]
+    result = subprocess.run(args, check=True, capture_output=True, text=True)
+    return json.loads(result.stdout)["data"]
+
+
+def count_private_commits(user_id: str, since: str, until: str) -> int:
+    """Count my commits on the default branches of private repositories in the window."""
+    repos = graphql(PRIVATE_COMMITS_QUERY, id=user_id, since=since, until=until)["viewer"]["repositories"]
+    if repos["pageInfo"]["hasNextPage"]:
+        raise SystemExit("More than 100 private repositories; add paging before trusting the count.")
+    total = 0
+    for repo in repos["nodes"]:
+        branch = repo["defaultBranchRef"]
+        if branch and "history" in branch["target"]:
+            total += branch["target"]["history"]["totalCount"]
+    return total
+
+
 def fetch_stats() -> tuple[str, list[Stat]]:
     """Return the display name and the four numbers shown on the card."""
-    result = subprocess.run(
-        ["gh", "api", "graphql", "-f", f"query={QUERY}"],
-        check=True, capture_output=True, text=True,
+    user = graphql(QUERY)["viewer"]
+    window = user["contributionsCollection"]
+    commits = window["totalCommitContributions"] + count_private_commits(
+        user["id"], window["startedAt"], window["endedAt"]
     )
-    user = json.loads(result.stdout)["data"]["viewer"]
     issues = user["openIssues"]["totalCount"] + user["closedIssues"]["totalCount"]
     stats = [
-        Stat("commits", "Total Commits (last year)", user["contributionsCollection"]["totalCommitContributions"]),
+        Stat("commits", "Total Commits (last year)", commits),
         Stat("prs", "Total PRs", user["pullRequests"]["totalCount"]),
         Stat("issues", "Total Issues", issues),
         Stat("contribs", "Contributed to (last year)", user["repositoriesContributedTo"]["totalCount"]),
