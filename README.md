@@ -13,7 +13,7 @@ I'm Mengcheng, a computer science senior at New York University
 - (＾ω＾)♬ &nbsp; I have played the piano for 12 years, and I also play golf
 - (・▽・)／ &nbsp; I speak Mandarin, English and Spanish
 - (＾ω＾)人 &nbsp; I'm looking to collaborate on open-source projects
-- (・ω・)つ &nbsp; Take a look at my projects: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/NLP_IR_Representation_Project)**
+- (・ω・)つ &nbsp; Take a look at my projects: **[CCN-MTBench](https://github.com/kevinhan923/ccn-mtbench)** and **[One Vector Is Enough](https://github.com/kevinhan923/one-vector-is-enough)**
 
 ### ( •ω• )✧ &nbsp; Technologies
 
