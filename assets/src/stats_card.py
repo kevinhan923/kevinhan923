@@ -98,6 +98,11 @@ class Stat(NamedTuple):
     key: str
     label: str
     value: int
+    unit: str = ""  # written after the number, e.g. "15 repos"
+
+    def shown(self) -> str:
+        """The value as printed on the card."""
+        return f"{short_number(self.value)} {self.unit}".rstrip()
 
 
 def measure_text(text: str, font_size: float = 10) -> float:
@@ -148,7 +153,7 @@ def fetch_stats() -> tuple[str, list[Stat]]:
         Stat("commits", "Total Commits (last year)", commits),
         Stat("prs", "Total PRs", user["pullRequests"]["totalCount"]),
         Stat("issues", "Total Issues", issues),
-        Stat("contribs", "Contributed to (last year)", user["repositoriesContributedTo"]["totalCount"]),
+        Stat("contribs", "Contributed to (last year)", user["repositoriesContributedTo"]["totalCount"], "repos"),
     ]
     return user["name"] or user["login"], stats
 
@@ -163,12 +168,12 @@ def render(name: str, stats: list[Stat], text_color: str, icon_color: str) -> st
     """Return the card as an SVG document."""
     width = card_width(name)
     height = 45 + (len(stats) + 1) * LINE_HEIGHT
-    summary = ", ".join(f"{stat.label}: {stat.value}" for stat in stats)
+    summary = ", ".join(f"{stat.label}: {f'{stat.value} {stat.unit}'.rstrip()}" for stat in stats)
     rows = "\n    ".join(
         f'<g transform="translate({ROW_LEFT}, {index * LINE_HEIGHT})">'
         f'<svg class="icon" viewBox="0 0 16 16" width="{ICON_SIZE}" height="{ICON_SIZE}">{ICONS[stat.key]}</svg>'
         f'<text class="stat" x="{LABEL_X}" y="{TEXT_Y}">{escape(stat.label)}:</text>'
-        f'<text class="stat" x="{VALUE_X}" y="{TEXT_Y}">{short_number(stat.value)}</text></g>'
+        f'<text class="stat" x="{VALUE_X}" y="{TEXT_Y}">{escape(stat.shown())}</text></g>'
         for index, stat in enumerate(stats)
     )
     return f"""<svg width="{width:g}" height="{height}" viewBox="0 0 {width:g} {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
