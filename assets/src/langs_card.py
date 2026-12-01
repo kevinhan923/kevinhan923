@@ -93,14 +93,14 @@ def render(languages: list[Language], text_color: str) -> str:
         legend_parts.append(
             f'<g transform="translate({column * COLUMN_WIDTH}, {row * ROW_HEIGHT})">'
             f'<circle cx="5" cy="6" r="5" fill="{language.color}"/>'
-            f'<text x="15" y="10" class="name">{language.name} {language.percent:.2f}%</text></g>'
+            f'<text x="15" y="10.5" class="name">{language.name} {language.percent:.2f}%</text></g>'
         )
 
     bar = "\n    ".join(bar_parts)
     legend = "\n      ".join(legend_parts)
     return f"""<svg width="{CARD_WIDTH}" height="{height}" viewBox="0 0 {CARD_WIDTH} {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
   <title id="title">Languages across my repositories: {summary}</title>
-  <style>.name {{ font: 400 11px "Segoe UI", Ubuntu, Sans-Serif; fill: {text_color}; }}</style>
+  <style>.name {{ font: 400 12.5px "Segoe UI", Ubuntu, Sans-Serif; fill: {text_color}; }}</style>
   <g transform="translate({PADDING}, {PADDING})">
     <mask id="bar"><rect x="0" y="0" width="{BAR_WIDTH}" height="{BAR_HEIGHT}" fill="white" rx="5"/></mask>
     {bar}

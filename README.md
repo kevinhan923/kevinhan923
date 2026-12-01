@@ -59,7 +59,7 @@ I'm Mengcheng, a computer science senior at New York University
     <img align="top" alt="My GitHub activity: commits in the last year, pull requests, issues, and repositories I was active in during the last year" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/stats-light.svg?v=9">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-dark.svg?v=2">
-    <img align="top" alt="Languages across my repositories, by amount of code: Python, TypeScript, JavaScript, HTML, CSS, Shell, Rust" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-light.svg?v=2">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-dark.svg?v=3">
+    <img align="top" alt="Languages across my repositories, by amount of code: Python, TypeScript, JavaScript, HTML, CSS, Shell, Rust" src="https://raw.githubusercontent.com/kevinhan923/kevinhan923/main/assets/langs-light.svg?v=3">
   </picture>
 </p>
