@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 QUERY = """query { viewer { repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
-  nodes { name languages(first: 30, orderBy: {field: SIZE, direction: DESC}) {
+  nodes { id name languages(first: 30, orderBy: {field: SIZE, direction: DESC}) {
     edges { size node { name color } } } } } } }"""
 
 CARD_WIDTH = 300
@@ -51,7 +51,7 @@ def fetch_language_sizes(excluded_repos: set[str], hidden_languages: set[str]) -
     repos = json.loads(result.stdout)["data"]["viewer"]["repositories"]["nodes"]
     totals: dict[str, tuple[int, str]] = {}
     for repo in repos:
-        if repo["name"] in excluded_repos:
+        if repo["name"] in excluded_repos or repo["id"] in excluded_repos:
             continue
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
@@ -114,7 +114,11 @@ def render(languages: list[Language], text_color: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Draw the languages card shown on the profile page.")
-    parser.add_argument("--exclude-repo", action="append", default=[], help="repository to leave out (repeatable)")
+    parser.add_argument(
+        "--exclude-repo", action="append", default=[],
+        help="repository to leave out, by name or by GraphQL node ID (repeatable); "
+        "the ID keeps a private repository's name out of public files and logs",
+    )
     parser.add_argument("--hide", action="append", default=[], help="language to leave out (repeatable)")
     parser.add_argument("--count", type=int, default=7, help="how many languages to show")
     args = parser.parse_args()

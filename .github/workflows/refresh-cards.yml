@@ -1,0 +1,52 @@
+# Redraws the stats card and the languages card once a day and commits them
+# when a number changed. See assets/src/README.md.
+#
+# Needs one repository secret, CARDS_TOKEN: a read-only fine-grained personal
+# access token of the profile owner (all repositories; Metadata, Contents,
+# Issues and Pull requests: read). The default GITHUB_TOKEN cannot see private
+# repositories or the owner's contribution counts. If the secret is missing or
+# expired the job fails and the cards keep their last numbers.
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "17 9 * * *"  # every day, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Draw the cards
+        env:
+          GH_TOKEN: ${{ secrets.CARDS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::The CARDS_TOKEN secret is not set; see assets/src/README.md."
+            exit 1
+          fi
+          python3 assets/src/stats_card.py
+          # R_kgDOVqAoyw: a private repository that is mostly mirrored third-party sites.
+          python3 assets/src/langs_card.py --exclude-repo R_kgDOVqAoyw --hide TeX --hide "BibTeX Style"
+
+      - name: Commit the cards if a number changed
+        run: |
+          if git diff --quiet -- assets/stats-light.svg assets/stats-dark.svg assets/langs-light.svg assets/langs-dark.svg; then
+            echo "No number changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats-light.svg assets/stats-dark.svg assets/langs-light.svg assets/langs-dark.svg
+          git commit -m "chore: refresh profile cards"
+          git push

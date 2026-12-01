@@ -24,14 +24,26 @@ To refresh the card, run this with the GitHub CLI signed in, then add 1 to the `
 python3 assets/src/langs_card.py --exclude-repo NAME --hide TeX --hide "BibTeX Style"
 ```
 
-`--exclude-repo` leaves out a repository whose files are mostly not my own code, such as a mirror of other websites. `--hide` leaves out a language; TeX and BibTeX style files are hidden because they come from papers, not programs.
+`--exclude-repo` leaves out a repository whose files are mostly not my own code, such as a mirror of other websites. It takes the repository's name or its GraphQL node ID (`gh api repos/OWNER/NAME --jq .node_id`); public files such as the workflow use the ID, so a private repository's name never appears here. `--hide` leaves out a language; TeX and BibTeX style files are hidden because they come from papers, not programs.
 
 # Source of the stats card
 
-`stats_card.py` draws `assets/stats-light.svg` and `assets/stats-dark.svg`, the activity numbers on the left. The profile used to load this card from the public github-readme-stats server, which its owner pauses from time to time (it answers `503 DEPLOYMENT_PAUSED`, and the profile then shows a broken image). The script copies that card's layout, icons and way of counting, so the page looks the same but no longer depends on the server. Two differences: Contributed to also counts my own repositories, private ones included (the original card counted only other people's repositories), and Total Commits also counts my commits in private repositories, which the original card left out. Total PRs and Total Issues include private repositories as well. GitHub reports private work only as one total that mixes commits with pull requests, issues and new repositories, so the script counts the private commits itself, on each private repository's default branch, over the same one-year window. The numbers only change when the script is run again.
+`stats_card.py` draws `assets/stats-light.svg` and `assets/stats-dark.svg`, the activity numbers on the left. The profile used to load this card from the public github-readme-stats server, which its owner pauses from time to time (it answers `503 DEPLOYMENT_PAUSED`, and the profile then shows a broken image). The script copies that card's layout, icons and way of counting, so the page looks the same but no longer depends on the server. Two differences: Contributed to also counts my own repositories, private ones included (the original card counted only other people's repositories), and Total Commits also counts my commits in private repositories, which the original card left out. Total PRs and Total Issues include private repositories as well. GitHub reports private work only as one total that mixes commits with pull requests, issues and new repositories, so the script counts the private commits itself, on each private repository's default branch, over the same one-year window.
 
-To refresh the card, run this with the GitHub CLI signed in, then add 1 to the `?v=N` on the two card URLs in the profile README:
+To refresh the card by hand, run this with the GitHub CLI signed in, then add 1 to the `?v=N` on the two card URLs in the profile README:
 
 ```bash
 python3 assets/src/stats_card.py
 ```
+
+# Daily refresh
+
+`.github/workflows/refresh-cards.yml` runs both scripts every day at 09:17 UTC (and on demand from the Actions tab) and commits the four SVG files when a number changed. The commits come from `github-actions[bot]`, so they do not add to my own commit count. The `?v=N` on the card URLs does not need to change for these: raw.githubusercontent.com lets browsers keep a file for 5 minutes, so the new numbers show up within minutes. Pull before editing locally, because the bot pushes to `main`.
+
+The job needs one repository secret, `CARDS_TOKEN`, because the built-in Actions token cannot see private repositories or my contribution counts. It is a fine-grained personal access token with:
+
+- Resource owner: my account. Repository access: All repositories.
+- Repository permissions, all read-only: Metadata, Contents, Issues, Pull requests. No account permissions.
+- The longest expiration offered. When it expires the job fails, GitHub emails me, and the cards keep their last numbers until a new token is saved.
+
+Create it at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens, then store it with `gh secret set CARDS_TOKEN --repo kevinhan923/kevinhan923` (it asks for the value; paste it there) or under the repository's Settings → Secrets and variables → Actions.
