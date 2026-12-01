@@ -14,10 +14,10 @@ which its owner pauses from time to time. The numbers:
   account. (The original card left private commits out.)
 - Total PRs and Total Issues: all time, private repositories included (the
   signed-in CLI sees them).
-- Contributed to (last year): repositories that received a commit, issue,
+- Active Repos (last year): repositories that received a commit, issue,
   pull request or repository contribution from me in the same window, my own
-  repositories (private ones too) included. (The original card counted only
-  repositories owned by others.) The list is built from the window's
+  repositories (private ones too) included. (The original card's
+  "Contributed to" row counted only repositories owned by others.) The list is built from the window's
   per-repository contribution lists plus the private repositories that got a
   commit. A read-only fine-grained token (the one the daily workflow uses)
   cannot see repositories of organizations that block such tokens, even
@@ -219,7 +219,7 @@ def fetch_stats() -> tuple[str, list[Stat], str]:
         Stat("commits", "Total Commits (last year)", commits),
         Stat("prs", "Total PRs", user["pullRequests"]["totalCount"]),
         Stat("issues", "Total Issues", issues),
-        Stat("contribs", "Contributed to (last year)", len(repos), "repos"),
+        Stat("contribs", "Active Repos (last year)", len(repos)),
     ]
     return user["name"] or user["login"], stats, describe(repos, user["login"])
 
