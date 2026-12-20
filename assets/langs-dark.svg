@@ -1,23 +1,23 @@
 <svg width="300" height="160" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
-  <title id="title">Languages across my repositories: Python 64.3%, TypeScript 12.9%, JavaScript 8.8%, HTML 7.8%, CSS 3.9%, Shell 1.7%, Rust 0.6%</title>
+  <title id="title">Languages across my repositories: Python 66.9%, TypeScript 11.9%, JavaScript 8.2%, HTML 7.3%, CSS 3.6%, Shell 1.6%, Rust 0.5%</title>
   <style>.name { font: 400 12.5px "Segoe UI", Ubuntu, Sans-Serif; fill: #9198a1; }</style>
   <g transform="translate(25, 25)">
     <mask id="bar"><rect x="0" y="0" width="250" height="8" fill="white" rx="5"/></mask>
-    <rect mask="url(#bar)" x="0.00" y="0" width="160.83" height="8" fill="#3572A5"/>
-    <rect mask="url(#bar)" x="160.83" y="0" width="32.18" height="8" fill="#3178c6"/>
-    <rect mask="url(#bar)" x="193.01" y="0" width="22.08" height="8" fill="#f1e05a"/>
-    <rect mask="url(#bar)" x="215.09" y="0" width="19.57" height="8" fill="#e34c26"/>
-    <rect mask="url(#bar)" x="234.66" y="0" width="9.68" height="8" fill="#663399"/>
-    <rect mask="url(#bar)" x="244.34" y="0" width="4.21" height="8" fill="#89e051"/>
-    <rect mask="url(#bar)" x="248.55" y="0" width="1.45" height="8" fill="#dea584"/>
+    <rect mask="url(#bar)" x="0.00" y="0" width="167.25" height="8" fill="#3572A5"/>
+    <rect mask="url(#bar)" x="167.25" y="0" width="29.84" height="8" fill="#3178c6"/>
+    <rect mask="url(#bar)" x="197.09" y="0" width="20.48" height="8" fill="#f1e05a"/>
+    <rect mask="url(#bar)" x="217.57" y="0" width="18.14" height="8" fill="#e34c26"/>
+    <rect mask="url(#bar)" x="235.71" y="0" width="8.98" height="8" fill="#663399"/>
+    <rect mask="url(#bar)" x="244.69" y="0" width="3.97" height="8" fill="#89e051"/>
+    <rect mask="url(#bar)" x="248.65" y="0" width="1.35" height="8" fill="#dea584"/>
     <g transform="translate(0, 25)">
-      <g transform="translate(0, 0)"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="15" y="10.5" class="name">Python 64.33%</text></g>
-      <g transform="translate(0, 25)"><circle cx="5" cy="6" r="5" fill="#3178c6"/><text x="15" y="10.5" class="name">TypeScript 12.87%</text></g>
-      <g transform="translate(0, 50)"><circle cx="5" cy="6" r="5" fill="#f1e05a"/><text x="15" y="10.5" class="name">JavaScript 8.83%</text></g>
-      <g transform="translate(0, 75)"><circle cx="5" cy="6" r="5" fill="#e34c26"/><text x="15" y="10.5" class="name">HTML 7.83%</text></g>
-      <g transform="translate(150, 0)"><circle cx="5" cy="6" r="5" fill="#663399"/><text x="15" y="10.5" class="name">CSS 3.87%</text></g>
-      <g transform="translate(150, 25)"><circle cx="5" cy="6" r="5" fill="#89e051"/><text x="15" y="10.5" class="name">Shell 1.68%</text></g>
-      <g transform="translate(150, 50)"><circle cx="5" cy="6" r="5" fill="#dea584"/><text x="15" y="10.5" class="name">Rust 0.58%</text></g>
+      <g transform="translate(0, 0)"><circle cx="5" cy="6" r="5" fill="#3572A5"/><text x="15" y="10.5" class="name">Python 66.90%</text></g>
+      <g transform="translate(0, 25)"><circle cx="5" cy="6" r="5" fill="#3178c6"/><text x="15" y="10.5" class="name">TypeScript 11.94%</text></g>
+      <g transform="translate(0, 50)"><circle cx="5" cy="6" r="5" fill="#f1e05a"/><text x="15" y="10.5" class="name">JavaScript 8.19%</text></g>
+      <g transform="translate(0, 75)"><circle cx="5" cy="6" r="5" fill="#e34c26"/><text x="15" y="10.5" class="name">HTML 7.26%</text></g>
+      <g transform="translate(150, 0)"><circle cx="5" cy="6" r="5" fill="#663399"/><text x="15" y="10.5" class="name">CSS 3.59%</text></g>
+      <g transform="translate(150, 25)"><circle cx="5" cy="6" r="5" fill="#89e051"/><text x="15" y="10.5" class="name">Shell 1.59%</text></g>
+      <g transform="translate(150, 50)"><circle cx="5" cy="6" r="5" fill="#dea584"/><text x="15" y="10.5" class="name">Rust 0.54%</text></g>
     </g>
   </g>
 </svg>
